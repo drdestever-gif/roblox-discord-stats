@@ -2,7 +2,7 @@ name: Roblox stats report
 
 on:
   schedule:
-    - cron: "10,25,40,55 * * * *"
+    - cron: "*/5 * * * *"
       timezone: "Asia/Amman"
   workflow_dispatch:
 
