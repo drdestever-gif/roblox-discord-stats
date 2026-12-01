@@ -39,14 +39,16 @@ def format_count(value: object) -> str:
 def send_report(token: str, channel_id: str, game: dict) -> None:
     game_name = str(game.get("name") or "لعبتي")
     embed = {
-        "title": f"📊 إحصاءات {game_name}",
-        "color": 5793266,
+        "author": {"name": "ROBLOX EXPERIENCE REPORT"},
+        "title": game_name,
+        "description": "📈 **Live experience stats**\nA quick snapshot of your game's performance.",
+        "color": 10695423,
         "fields": [
-            {"name": "👥 اللاعبون الآن", "value": format_count(game.get("playing")), "inline": True},
-            {"name": "🎮 الزيارات الكلية", "value": format_count(game.get("visits")), "inline": True},
-            {"name": "⭐ المفضّلة", "value": format_count(game.get("favoritedCount")), "inline": True},
+            {"name": "👥 Players Online", "value": f"**{format_count(game.get('playing'))}**", "inline": True},
+            {"name": "🎮 Total Visits", "value": f"**{format_count(game.get('visits'))}**", "inline": True},
+            {"name": "⭐ Favorites", "value": f"**{format_count(game.get('favoritedCount'))}**", "inline": True},
         ],
-        "footer": {"text": "تُحدّث الإحصاءات كل 15 دقيقة"},
+        "footer": {"text": "Roblox public data • Refreshes every 15 minutes"},
         "timestamp": datetime.now(timezone.utc).isoformat(),
     }
     root_place_id = game.get("rootPlaceId")

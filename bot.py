@@ -55,15 +55,17 @@ async def post_stats() -> None:
     stats = await fetch_game_stats()
     game_name = stats.get("name", "لعبتي")
     embed = discord.Embed(
-        title=f"📊 إحصاءات {game_name}",
+        title=game_name,
+        description="📈 **Live experience stats**\nA quick snapshot of your game's performance.",
         url=f"https://www.roblox.com/games/{stats.get('rootPlaceId', '')}",
-        color=discord.Color.blurple(),
+        color=discord.Color.from_rgb(0, 162, 255),
         timestamp=datetime.now(timezone.utc),
     )
-    embed.add_field(name="👥 اللاعبون الآن", value=f"{stats.get('playing', 'غير متاح'):,}" if isinstance(stats.get("playing"), int) else "غير متاح", inline=True)
-    embed.add_field(name="🎮 الزيارات الكلية", value=f"{stats.get('visits', 'غير متاح'):,}" if isinstance(stats.get("visits"), int) else "غير متاح", inline=True)
-    embed.add_field(name="⭐ المفضّلة", value=f"{stats.get('favoritedCount', 'غير متاح'):,}" if isinstance(stats.get("favoritedCount"), int) else "غير متاح", inline=True)
-    embed.set_footer(text="تُحدّث الإحصاءات كل 15 دقيقة")
+    embed.set_author(name="ROBLOX EXPERIENCE REPORT")
+    embed.add_field(name="👥 Players Online", value=f"**{stats.get('playing'):,}**" if isinstance(stats.get("playing"), int) else "**—**", inline=True)
+    embed.add_field(name="🎮 Total Visits", value=f"**{stats.get('visits'):,}**" if isinstance(stats.get("visits"), int) else "**—**", inline=True)
+    embed.add_field(name="⭐ Favorites", value=f"**{stats.get('favoritedCount'):,}**" if isinstance(stats.get("favoritedCount"), int) else "**—**", inline=True)
+    embed.set_footer(text="Roblox public data • Refreshes every 15 minutes")
     await channel.send(embed=embed)
     log.info("Posted stats for universe %s", UNIVERSE_ID)
 
